@@ -1,0 +1,119 @@
+:root {
+  --bg: #0f1115;
+  --card: #171a21;
+  --muted: #9aa4b2;
+  --text: #e6e8eb;
+  --accent: #5ac8fa;
+  --accent-2: #22d3ee;
+  --danger: #ef4444;
+  --border: #232733;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1000px 600px at 100% 0, #111626 0%, var(--bg) 60%);
+  color: var(--text);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(16px, 4vw, 40px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(15,17,21,.9), rgba(15,17,21,.75));
+  z-index: 10;
+}
+
+.app-header h1 { margin: 0; font-size: 24px; letter-spacing: .5px; }
+
+.actions { display: flex; gap: 10px; align-items: center; }
+
+.btn {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform .08s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #07131a; border: none; }
+.btn.secondary { background: #141821; }
+.btn.danger { background: #251316; border-color: #3a2226; color: #f6cacc; }
+.btn.full { width: 100%; }
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn:active { transform: translateY(0); }
+
+.file-label { display: inline-flex; align-items: center; gap: 8px; }
+
+.app-main { padding: 24px clamp(16px, 4vw, 40px); max-width: 1200px; margin: 0 auto; }
+
+.card {
+  background: linear-gradient(180deg, #141823, #0f131c);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.compose-card { padding: 18px; margin-bottom: 22px; }
+.compose-card .row { display: grid; gap: 8px; margin-bottom: 12px; }
+.compose-card .two-cols { grid-template-columns: 1fr 1fr; gap: 12px; }
+.compose-card label { color: var(--muted); font-size: 14px; }
+.compose-card input[type="text"],
+.compose-card input[type="url"],
+.compose-card input[type="file"] {
+  width: 100%;
+  padding: 10px 12px;
+  background: #0b0e14;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.compose-card .hint { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.movie-card { overflow: hidden; user-select: none; }
+.movie-card.dragging { opacity: .6; }
+.movie-card .thumb { aspect-ratio: 3 / 4; background: #0c0f16; display:flex; align-items:center; justify-content:center; }
+.movie-card img { width: 100%; height: 100%; object-fit: cover; display:block; }
+.movie-card .card-body { padding: 12px; display:flex; align-items:center; justify-content:space-between; gap: 8px; }
+.movie-card .title { margin: 0; font-size: 16px; font-weight: 600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.movie-card .card-actions { display:flex; gap: 6px; }
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: #121722;
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.icon-btn.danger { background: #261015; color: #ffb4b4; border-color: #3a2226; }
+.icon-btn.handle { cursor: grab; }
+.icon-btn.handle:active { cursor: grabbing; }
+
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; z-index: 50; }
+.overlay.hidden { display: none; }
+.overlay-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.75); backdrop-filter: blur(4px); }
+.overlay-content { position: relative; width: min(92vw, 1000px); background: #0b0f17; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 10px; }
+.player-area { width: 100%; }
+.player-area video, .player-area iframe { width: 100%; height: min(70vh, 62vw); border: none; background: black; display: block; border-radius: 10px; }
+.close-btn { position: absolute; top: 8px; left: 8px; }
+
+@media (max-width: 640px) {
+  .compose-card .two-cols { grid-template-columns: 1fr; }
+} 

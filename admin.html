@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>إدارة الأفلام - المالك</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header class="app-header">
+		<h1>لوحة المالك - مكتبة الأفلام</h1>
+		<div class="actions">
+			<button id="logoutBtn" type="button" class="btn secondary">تسجيل الخروج</button>
+			<button id="exportBtn" type="button" class="btn secondary">تصدير البيانات</button>
+			<label class="btn secondary file-label">
+				استيراد البيانات
+				<input id="importInput" type="file" accept="application/json" hidden>
+			</label>
+			<button id="clearAllBtn" type="button" class="btn danger">حذف الكل</button>
+		</div>
+	</header>
+
+	<main class="app-main">
+		<section class="card compose-card" aria-label="إضافة فيلم">
+			<form id="movieForm">
+				<div class="row">
+					<label for="title">اسم الفيلم</label>
+					<input id="title" name="title" type="text" placeholder="مثال: Inception" required>
+				</div>
+				<div class="row two-cols">
+					<div class="col">
+						<label for="posterUrl">رابط صورة (اختياري)</label>
+						<input id="posterUrl" name="posterUrl" type="url" placeholder="https://...">
+					</div>
+					<div class="col">
+						<label for="posterFile">رفع صورة (اختياري)</label>
+						<input id="posterFile" name="posterFile" type="file" accept="image/*">
+					</div>
+				</div>
+				<div class="row two-cols">
+					<div class="col">
+						<label for="videoUrl">رابط الفيلم (mp4/YouTube) - اختياري</label>
+						<input id="videoUrl" name="videoUrl" type="url" placeholder="https://example.com/movie.mp4 أو https://youtu.be/...">
+					</div>
+					<div class="col">
+						<label for="videoFile">رفع ملف الفيلم (mp4) - اختياري</label>
+						<input id="videoFile" name="videoFile" type="file" accept="video/*">
+					</div>
+				</div>
+				<div class="row">
+					<button type="submit" class="btn primary full">إضافة الفيلم</button>
+				</div>
+				<p class="hint">يمكنك سحب الكروت لتغيير الترتيب. يتم الحفظ تلقائياً. ملاحظة: الملفات الكبيرة تُحفظ محلياً (IndexedDB).</p>
+			</form>
+		</section>
+
+		<section>
+			<div id="grid" class="grid" aria-live="polite" aria-label="قائمة الأفلام"></div>
+		</section>
+	</main>
+
+	<template id="cardTemplate">
+		<article class="card movie-card" draggable="true">
+			<div class="thumb">
+				<img alt="ملصق الفيلم">
+			</div>
+			<div class="card-body">
+				<h3 class="title"></h3>
+				<div class="card-actions">
+					<button class="icon-btn handle" title="سحب للتحريك" aria-label="سحب للتحريك">↕</button>
+					<button class="icon-btn play" title="تشغيل" aria-label="تشغيل">▶</button>
+					<button class="icon-btn edit" title="تعديل" aria-label="تعديل">✎</button>
+					<button class="icon-btn danger delete" title="حذف" aria-label="حذف">🗑</button>
+				</div>
+			</div>
+		</article>
+	</template>
+
+	<div id="playerOverlay" class="overlay hidden" aria-hidden="true">
+		<div class="overlay-backdrop"></div>
+		<div class="overlay-content" role="dialog" aria-label="مشغل الفيديو">
+			<button id="closeOverlayBtn" class="icon-btn danger close-btn" aria-label="إغلاق">✕</button>
+			<div id="playerArea" class="player-area"></div>
+		</div>
+	</div>
+
+	<!-- Auth Overlay -->
+	<div id="authOverlay" class="overlay" aria-hidden="false">
+		<div class="overlay-backdrop"></div>
+		<div class="overlay-content" role="dialog" aria-label="تسجيل دخول المالك" style="max-width:420px">
+			<h3 style="margin:10px 10px 16px">تأكيد هوية المالك</h3>
+			<form id="authForm" style="display:grid; gap:10px; padding:10px">
+				<input id="authPassword" type="password" placeholder="كلمة المرور" style="padding:10px; border-radius:8px; border:1px solid var(--border); background:#0b0e14; color:var(--text)">
+				<button class="btn primary" type="submit">متابعة</button>
+				<p id="authHint" class="hint" style="margin:0">إذا كانت هذه أول مرة، سيتم تعيين كلمة مرور جديدة.</p>
+				<p id="authError" class="hint" style="margin:0; color:#ffb4b4; display:none">كلمة المرور غير صحيحة</p>
+			</form>
+		</div>
+	</div>
+
+	<script src="admin.js"></script>
+</body>
+</html> 
